@@ -56,6 +56,16 @@ const DEFAULT_FILTERS = {
   genres: [],
 }
 
+function uniqueByNameAndArtists(tracks) {
+  const seen = new Set()
+  return tracks.filter(t => {
+    const key = `${t.name.trim().toLowerCase()}|${(t.artists ?? '').toLowerCase()}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 function MultiSelect({ options, selected, onChange, label, onClear }) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -186,6 +196,7 @@ function App() {
   const [selectionStart, setSelectionStart] = useState(null)
   const [selectionBox, setSelectionBox] = useState(null)
   const [showCheckboxes, setShowCheckboxes] = useState(false)
+  const [groupDuplicates, setGroupDuplicates] = useState(false)
   const tracksRef = useRef(null)
 
   const loadTracks = useCallback(async () => {
@@ -384,7 +395,8 @@ function App() {
   const createPlaylist = async () => {
     const name = window.prompt('playlist name')?.trim()
     if (!name) return
-    const trackIds = tracks.map(t => t.spotify_id).filter(id => selectedTracks.has(id))
+    const selected = tracks.filter(t => selectedTracks.has(t.spotify_id))
+    const trackIds = (groupDuplicates ? uniqueByNameAndArtists(selected) : selected).map(t => t.spotify_id)
     const res = await fetch('/api/playlists', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -673,6 +685,10 @@ function App() {
             <>
               <span>{selectedTracks.size} selected</span>
               <button onClick={queueSelected}>queue all</button>
+              <label>
+                <input type="checkbox" checked={groupDuplicates} onChange={e => setGroupDuplicates(e.target.checked)} />
+                {' '}group duplicates
+              </label>
               <button onClick={createPlaylist}>playlist</button>
               <button onClick={selectAll}>all</button>
               <button onClick={clearSelection}>x</button>
