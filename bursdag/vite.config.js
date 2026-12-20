@@ -2,11 +2,14 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import { resolve } from 'path'
 
-const serveAllehelgensaftenAtRoot = {
-  name: 'serve-allehelgensaften-at-root',
+const rootPages = ['allehelgensaften', 'NYЕлица']
+
+const servePagesAtRoot = {
+  name: 'serve-pages-at-root',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      if (req.url === '/allehelgensaften' || req.url.startsWith('/allehelgensaften/')) req.url = '/bursdag' + req.url
+      const path = decodeURIComponent(req.url)
+      if (rootPages.some(page => path === `/${page}` || path.startsWith(`/${page}/`))) req.url = '/bursdag' + req.url
       next()
     })
   }
@@ -14,7 +17,7 @@ const serveAllehelgensaftenAtRoot = {
 
 export default defineConfig({
   envDir: '..',
-  plugins: [serveAllehelgensaftenAtRoot],
+  plugins: [servePagesAtRoot],
   resolve: {
     alias: {
       '@shared': path.resolve(__dirname, '../shared')
@@ -25,7 +28,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         year: resolve(__dirname, '2026/index.html'),
-        allehelgensaften: resolve(__dirname, 'allehelgensaften/index.html')
+        allehelgensaften: resolve(__dirname, 'allehelgensaften/index.html'),
+        cherry: resolve(__dirname, 'NYЕлица/index.html')
       }
     }
   },

@@ -1,3 +1,5 @@
+import { bindVideoSound } from './video-sound.js';
+
 const flashEl = document.querySelector('.allehelgensaften-lightning');
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -56,37 +58,8 @@ if (flashEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 const video = document.querySelector('.allehelgensaften-video');
 const muteBtn = document.querySelector('.allehelgensaften-mute');
-const UNMUTE_EVENTS = ['click', 'touchend', 'keydown'];
 
-function stopUnmuteListeners() {
-  UNMUTE_EVENTS.forEach(e => document.removeEventListener(e, unmute));
-}
-
-function setSound(on) {
-  video.muted = !on;
-  return video.play();
-}
-
-function unmute(e) {
-  if (e.target.closest('.allehelgensaften-mute')) return;
-  setSound(true).then(stopUnmuteListeners).catch(() => {});
-}
-
-function renderMute() {
-  muteBtn.classList.toggle('muted', video.muted);
-  muteBtn.setAttribute('aria-pressed', String(video.muted));
-  muteBtn.setAttribute('aria-label', video.muted ? 'lyd på' : 'lyd av');
-}
-
-if (video) {
-  UNMUTE_EVENTS.forEach(e => document.addEventListener(e, unmute));
-  video.addEventListener('volumechange', renderMute);
-  muteBtn.addEventListener('click', () => {
-    stopUnmuteListeners();
-    setSound(video.muted).catch(() => {});
-  });
-  renderMute();
-}
+if (video) bindVideoSound(video, muteBtn, { unmuteOnInteraction: true });
 
 const countdownEl = document.querySelector('.allehelgensaften-countdown');
 
