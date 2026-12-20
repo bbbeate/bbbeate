@@ -25,6 +25,8 @@
       window.location.replace('/bursdag/');
     } else if (path.startsWith('/allehelgensaften/') || path === '/allehelgensaften') {
       window.location.replace('/allehelgensaften/');
+    } else if (decodeURIComponent(path).startsWith('/NYЕлица/') || decodeURIComponent(path) === '/NYЕлица') {
+      window.location.replace('/NYЕлица/');
     } else if (path.startsWith('/sirkel/') || path === '/sirkel') {
       window.location.replace('/sirkel/' + hash);
     } else {
