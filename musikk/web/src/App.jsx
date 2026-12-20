@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import './App.css'
 
+const MAX_QUEUE = 500
 const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 
 const ALL_FILTERS = [
@@ -53,6 +54,16 @@ const DEFAULT_FILTERS = {
   key: '',
   sources: [],
   genres: [],
+}
+
+function uniqueByNameAndArtists(tracks) {
+  const seen = new Set()
+  return tracks.filter(t => {
+    const key = `${t.name.trim().toLowerCase()}|${(t.artists ?? '').toLowerCase()}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 function MultiSelect({ options, selected, onChange, label, onClear }) {
@@ -185,6 +196,7 @@ function App() {
   const [selectionStart, setSelectionStart] = useState(null)
   const [selectionBox, setSelectionBox] = useState(null)
   const [showCheckboxes, setShowCheckboxes] = useState(false)
+  const [groupDuplicates, setGroupDuplicates] = useState(false)
   const tracksRef = useRef(null)
 
   const loadTracks = useCallback(async () => {
@@ -202,7 +214,6 @@ function App() {
     if (filters.sources.length) params.set('sources', filters.sources.join(','))
     if (filters.genres.length) params.set('genres', filters.genres.join(','))
     params.set('sort', sort)
-    params.set('limit', '500')
 
     const res = await fetch('/api/tracks?' + params.toString())
     const data = await res.json()
@@ -371,8 +382,29 @@ function App() {
   }
 
   const queueSelected = async () => {
+    if (selectedTracks.size > MAX_QUEUE) {
+      window.alert(`kan ikke queue mer enn ${MAX_QUEUE} låter`)
+      return
+    }
     for (const id of selectedTracks) {
       await fetch(`/api/player/queue/${id}`, { method: 'POST' })
+    }
+    clearSelection()
+  }
+
+  const createPlaylist = async () => {
+    const name = window.prompt('playlist name')?.trim()
+    if (!name) return
+    const selected = tracks.filter(t => selectedTracks.has(t.spotify_id))
+    const trackIds = (groupDuplicates ? uniqueByNameAndArtists(selected) : selected).map(t => t.spotify_id)
+    const res = await fetch('/api/playlists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, track_ids: trackIds })
+    })
+    if (!res.ok) {
+      window.alert((await res.json()).error)
+      return
     }
     clearSelection()
   }
@@ -653,6 +685,11 @@ function App() {
             <>
               <span>{selectedTracks.size} selected</span>
               <button onClick={queueSelected}>queue all</button>
+              <label>
+                <input type="checkbox" checked={groupDuplicates} onChange={e => setGroupDuplicates(e.target.checked)} />
+                {' '}group duplicates
+              </label>
+              <button onClick={createPlaylist}>playlist</button>
               <button onClick={selectAll}>all</button>
               <button onClick={clearSelection}>x</button>
             </>

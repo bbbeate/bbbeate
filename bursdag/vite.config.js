@@ -29,7 +29,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         year: resolve(__dirname, '2026/index.html'),
         allehelgensaften: resolve(__dirname, 'allehelgensaften/index.html'),
-        cherry: resolve(__dirname, 'NYЕлица/index.html')
+        cherry: resolve(__dirname, 'NYЕлица/index.html'),
+        finn: resolve(__dirname, 'finn/index.html')
       }
     }
   },
