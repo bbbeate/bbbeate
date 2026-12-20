@@ -89,6 +89,7 @@ jobs:
       env:
         VITE_GITHUB_TOKEN: ${{ secrets.TOKEN_GIST }}
         VITE_BURSDAG_PASS: ${{ secrets.BURSDAG_PASS }}
+        VITE_CHERRY_PASS: ${{ secrets.CHERRY_PASS }}
       run: pnpm run build
 
     - name: Install dependencies for sirkel
@@ -115,6 +116,8 @@ jobs:
         cp -r ./bursdag/dist/* combined_dist/bursdag/
         mkdir -p combined_dist/allehelgensaften
         cp -r ./bursdag/dist/allehelgensaften/* combined_dist/allehelgensaften/
+        mkdir -p combined_dist/NYЕлица
+        cp -r ./bursdag/dist/NYЕлица/* combined_dist/NYЕлица/
         mkdir -p combined_dist/sirkel
         cp -r ./sirkel/dist/* combined_dist/sirkel/
         cp ./spaces/public/404.html combined_dist/404.html

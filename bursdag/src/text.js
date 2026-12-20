@@ -56,9 +56,10 @@ el.addEventListener('click', e => {
   tapTimer = setTimeout(() => { tapCount = 0; }, 800);
   if (tapCount >= 3) {
     tapCount = 0;
-    if (!PASS) return;
+    const pass = el.dataset.pass ?? PASS;
+    if (!pass) return;
     const ans = prompt('passord?');
-    if (ans === PASS) {
+    if (ans === pass) {
       unlocked = true;
       enterEdit();
     }
