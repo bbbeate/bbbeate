@@ -459,3 +459,9 @@ body.cherry {
   padding: 6px;
   flex: none;
 }
+
+@media (max-width: 900px) {
+  body.cherry {
+    background: url('/cherry-bg-tile.jpg') center / clamp(780px, 200vw, 1800px) auto repeat fixed;
+  }
+}
