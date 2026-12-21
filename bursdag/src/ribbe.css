@@ -1,0 +1,166 @@
+:root {
+  --bg: #d6b98f;
+  --ink: #3a2214;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin: 1rem 0 0.2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  font-size: 1.1rem;
+}
+
+details {
+  margin-bottom: 0.5rem;
+}
+
+summary {
+  padding: 0.7rem 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+details[open] summary::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+
+details > :last-child {
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.3rem;
+}
+
+li {
+  margin-bottom: 0.2rem;
+}
+
+.note {
+  font-style: italic;
+}
+
+.source {
+  font-size: 0.9rem;
+}
+
+a {
+  color: inherit;
+}
+
+.timeline {
+  list-style: none;
+  padding-left: 0;
+}
+
+.timeline li {
+  margin-bottom: 0.6rem;
+  padding-left: 3.4rem;
+  position: relative;
+}
+
+.timeline b {
+  position: absolute;
+  left: 0;
+}
+
+.plate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: clamp(9rem, 28vw, 16rem);
+  pointer-events: none;
+  user-select: none;
+  animation: float 46s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(8vw, 12vh) rotate(-8deg);
+  }
+  20% {
+    transform: translate(62vw, 6vh) rotate(14deg);
+  }
+  40% {
+    transform: translate(70vw, 58vh) rotate(-10deg);
+  }
+  60% {
+    transform: translate(28vw, 72vh) rotate(18deg);
+  }
+  80% {
+    transform: translate(4vw, 40vh) rotate(-14deg);
+  }
+  100% {
+    transform: translate(8vw, 12vh) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate {
+    animation: none;
+    transform: translate(60vw, 8vh) rotate(-8deg);
+  }
+}

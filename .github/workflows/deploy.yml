@@ -118,6 +118,8 @@ jobs:
         cp -r ./bursdag/dist/allehelgensaften/* combined_dist/allehelgensaften/
         mkdir -p combined_dist/NYЕлица
         cp -r ./bursdag/dist/NYЕлица/* combined_dist/NYЕлица/
+        mkdir -p combined_dist/sigurdsasiatiskeribbe
+        cp -r ./bursdag/dist/sigurdsasiatiskeribbe/* combined_dist/sigurdsasiatiskeribbe/
         mkdir -p combined_dist/sirkel
         cp -r ./sirkel/dist/* combined_dist/sirkel/
         cp ./spaces/public/404.html combined_dist/404.html
