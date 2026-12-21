@@ -49,14 +49,11 @@ h3 {
 }
 
 details {
-  margin-bottom: 0.75rem;
-  border: 1px solid var(--ink);
-  border-radius: 0.75rem;
-  background: var(--bg);
+  margin-bottom: 0.5rem;
 }
 
 summary {
-  padding: 0.9rem 1.1rem;
+  padding: 0.7rem 0;
   font-size: 1.15rem;
   font-weight: bold;
   cursor: pointer;
@@ -80,13 +77,8 @@ details[open] summary::after {
   content: "\2212";
 }
 
-details > :not(summary) {
-  margin-left: 1.1rem;
-  margin-right: 1.1rem;
-}
-
 details > :last-child {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
 p {
