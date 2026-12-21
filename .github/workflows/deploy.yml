@@ -51,16 +51,6 @@ jobs:
         VITE_GITHUB_TOKEN: ${{ secrets.TOKEN_GIST }}
       run: pnpm run build
 
-    - name: Install dependencies for tunes
-      working-directory: ./tunes
-      run: pnpm install --frozen-lockfile
-
-    - name: Build tunes
-      working-directory: ./tunes
-      env:
-        VITE_SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-      run: pnpm run build
-
     - name: Install dependencies for spaces
       working-directory: ./spaces
       run: pnpm install --frozen-lockfile
@@ -99,6 +89,7 @@ jobs:
       env:
         VITE_GITHUB_TOKEN: ${{ secrets.TOKEN_GIST }}
         VITE_BURSDAG_PASS: ${{ secrets.BURSDAG_PASS }}
+        VITE_CHERRY_PASS: ${{ secrets.CHERRY_PASS }}
       run: pnpm run build
 
     - name: Install dependencies for sirkel
@@ -115,8 +106,6 @@ jobs:
         cp -r ./space/dist/* combined_dist/
         mkdir -p combined_dist/liste
         cp -r ./liste/dist/* combined_dist/liste/
-        mkdir -p combined_dist/tunes
-        cp -r ./tunes/dist/* combined_dist/tunes/
         mkdir -p combined_dist/spaces
         cp -r ./spaces/dist/* combined_dist/spaces/
         mkdir -p combined_dist/hvaskjer
@@ -125,6 +114,10 @@ jobs:
         cp -r ./astro/dist/* combined_dist/astro/
         mkdir -p combined_dist/bursdag
         cp -r ./bursdag/dist/* combined_dist/bursdag/
+        mkdir -p combined_dist/allehelgensaften
+        cp -r ./bursdag/dist/allehelgensaften/* combined_dist/allehelgensaften/
+        mkdir -p combined_dist/NYЕлица
+        cp -r ./bursdag/dist/NYЕлица/* combined_dist/NYЕлица/
         mkdir -p combined_dist/sigurdsasiatiskeribbe
         cp -r ./bursdag/dist/sigurdsasiatiskeribbe/* combined_dist/sigurdsasiatiskeribbe/
         mkdir -p combined_dist/sirkel

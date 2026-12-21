@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NYЕлица</title>
+  <link rel="icon" type="image/png" href="/cherry.png">
+  <link rel="stylesheet" href="/src/bursdag.css">
+</head>
+<body class="cherry">
+  <img class="cherry-cast" src="/cherry-cast.png" alt="">
+  <img class="cherry-fruit" src="/cherry.png" alt="" draggable="false">
+  <div class="cherry-party">
+    <video class="cherry-party-video" src="/cherry-party.mp4" autoplay muted loop playsinline></video>
+    <button class="cherry-mute" type="button" aria-label="lyd på" aria-pressed="true">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="6" width="3" height="4"/>
+      <rect x="4" y="5" width="1" height="6"/>
+      <rect x="5" y="4" width="1" height="8"/>
+      <rect x="6" y="3" width="1" height="10"/>
+      <rect x="7" y="2" width="1" height="12"/>
+      <g class="cherry-mute-waves">
+        <rect x="9" y="6" width="1" height="4"/>
+        <rect x="11" y="4" width="1" height="8"/>
+        <rect x="13" y="2" width="1" height="12"/>
+      </g>
+      <g class="cherry-mute-x">
+        <rect x="9" y="5" width="1" height="1"/>
+        <rect x="10" y="6" width="1" height="1"/>
+        <rect x="11" y="7" width="2" height="2"/>
+        <rect x="13" y="9" width="1" height="1"/>
+        <rect x="14" y="10" width="1" height="1"/>
+        <rect x="14" y="5" width="1" height="1"/>
+        <rect x="13" y="6" width="1" height="1"/>
+        <rect x="10" y="9" width="1" height="1"/>
+        <rect x="9" y="10" width="1" height="1"/>
+      </g>
+    </svg>
+    </button>
+  </div>
+  <button class="cherry-eyes" type="button" aria-label="lettlest" aria-pressed="false">
+    <img src="/cherry-eyes.png" alt="">
+  </button>
+  <main class="bursdag">
+    <div class="bursdag-text" data-file="cherry-text.html">
+      <p><strong>nyttårsaften hos Елица</strong></p>
+      <p>velkommen hjem til meg for en av mine favoritt kvelder</p>
+      <p>jeg ordner mat i en slags buffet style. veggie + forsøk for tiramisu..</p>
+      <p>ta med deg + drikken + snacks of choice</p>
+      <p>dm for adresse</p>
+      <p>*clueless party fits*</p>
+      <p>vi har biletter til eventet på blå som er foreløpig første pri for ‘afters’.</p>
+      <p>hjemme hos meg er middag/vors bare: jeg starter med å åpne dørene tidlig slik at vi har så lang feiring som mulig, og chill med å spise, henge, trekke tarot kort (!) …men du kommer når du kan/vil.</p>
+      <p>*clueless tema er bare style inspo. som alltid do you som du vil @}-&gt;--*</p>
+      <p>drar uti kvelden 22tiden?</p>
+      <p>bekreft innen 28de om du kommer for jeg må beregne maten o:-)</p>
+    </div>
+
+    <section class="rsvp" data-file="cherry-rsvp.json">
+      <button class="rsvp-toggle" type="button">kommer du?</button>
+      <form class="rsvp-form">
+        <input class="rsvp-input" name="name" type="text" placeholder="hvem" required maxlength="60" autocomplete="name">
+        <input class="rsvp-input" name="comment" type="text" placeholder="hva" maxlength="280">
+        <button class="rsvp-submit" type="submit">ok</button>
+      </form>
+      <p class="rsvp-status"></p>
+      <ul class="rsvp-list"></ul>
+    </section>
+  </main>
+  <script type="module" src="/src/bursdag.js"></script>
+  <script type="module" src="/src/rsvp.js"></script>
+  <script type="module" src="/src/text.js"></script>
+  <script type="module" src="/src/cherry.js"></script>
+</body>
+</html>
